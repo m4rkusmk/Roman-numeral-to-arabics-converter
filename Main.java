@@ -15,9 +15,7 @@ public class Main {
         String input = scanner.nextLine();
 
         String validateMessage = "";
-        if (input.length() > 0) {
-            validateMessage = validateInput((input));
-        }
+        validateMessage = validateInput((input));
         System.out.println(validateMessage);
 
         if (validateMessage.equals("Converting " + input + " ...")) {
@@ -82,7 +80,9 @@ public class Main {
 
         String message = "";
 
-        if (checkInvalidSequence(input)) {
+        if (input == "") {
+            message = "ERROR: empty input";
+        } else if (checkInvalidSequence(input)) {
             message = "ERROR: not a valid roman numeral";
         } else if (checkValidAndUpper(input)) {
             message = "ERROR: please use only upper case characters ( I, V, X, L, C, D, M )";
